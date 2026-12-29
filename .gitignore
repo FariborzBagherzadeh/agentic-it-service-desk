@@ -1,14 +1,41 @@
-# Python-generated files
+# Python
 __pycache__/
-*.py[oc]
+*.py[cod]
+*.egg-info/
 build/
 dist/
-wheels/
-*.egg-info
 
 # Virtual environments
-.venv
-.env
+.venv/
+venv/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# SQLite databases
+*.sqlite
 *.sqlite3
 *.sqlite3-*
+*.db
+*.db-*
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ruff
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local benchmark executions
+results-*.json
