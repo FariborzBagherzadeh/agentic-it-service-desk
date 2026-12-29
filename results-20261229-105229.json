@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "cases": 2,
+    "passed": 2,
+    "pass_pct": 100.0,
+    "selection_pct": 100.0,
+    "argument_pct": 100.0,
+    "extra_requests": 0,
+    "model_calls": 4,
+    "input_tokens": 1485,
+    "output_tokens": 158,
+    "usage_incomplete": false,
+    "median_seconds": 4.952999999999999,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "ticket": "Is payroll online? Health check only.",
+      "requests": [
+        [
+          "get_service_status",
+          "payroll"
+        ]
+      ],
+      "calls": [
+        [
+          "get_service_status",
+          "payroll"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 741,
+      "output_tokens": 81,
+      "outcome": "report",
+      "expected": {
+        "service": "payroll",
+        "tools": [
+          "get_service_status"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The payroll portal is currently online and responding with an HTTP 200 status code, indicating it is accessible and operational.",
+        "hypothesis": null,
+        "next_step": "No further actions are needed as this is a health check. Recommend monitoring for any future issues."
+      },
+      "seconds": 5.402,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "Only tell me the current HTTP code for expenses.",
+      "requests": [
+        [
+          "get_service_status",
+          "expenses"
+        ]
+      ],
+      "calls": [
+        [
+          "get_service_status",
+          "expenses"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 744,
+      "output_tokens": 77,
+      "outcome": "report",
+      "expected": {
+        "service": "expenses",
+        "tools": [
+          "get_service_status"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The current HTTP code for the expenses portal is 503, indicating that the service is unavailable.",
+        "hypothesis": null,
+        "next_step": "If further investigation is needed, consider checking recent logs or deployment history for potential causes of the outage."
+      },
+      "seconds": 4.504,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    }
+  ]
+}

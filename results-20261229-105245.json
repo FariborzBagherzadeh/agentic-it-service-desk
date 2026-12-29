@@ -1,0 +1,411 @@
+{
+  "summary": {
+    "cases": 10,
+    "passed": 10,
+    "pass_pct": 100.0,
+    "selection_pct": 100.0,
+    "argument_pct": 100.0,
+    "extra_requests": 0,
+    "model_calls": 21,
+    "input_tokens": 8078,
+    "output_tokens": 894,
+    "usage_incomplete": false,
+    "median_seconds": 2.9299999999999997,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "ticket": "Is payroll online? Health check only.",
+      "requests": [
+        [
+          "get_service_status",
+          "payroll"
+        ]
+      ],
+      "calls": [
+        [
+          "get_service_status",
+          "payroll"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 741,
+      "output_tokens": 68,
+      "outcome": "report",
+      "expected": {
+        "service": "payroll",
+        "tools": [
+          "get_service_status"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The payroll portal is online and responding with HTTP status code 200, indicating it is available and operational.",
+        "hypothesis": null,
+        "next_step": "No further action needed for health check."
+      },
+      "seconds": 3.279,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "Only tell me the current HTTP code for expenses.",
+      "requests": [
+        [
+          "get_service_status",
+          "expenses"
+        ]
+      ],
+      "calls": [
+        [
+          "get_service_status",
+          "expenses"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 744,
+      "output_tokens": 80,
+      "outcome": "report",
+      "expected": {
+        "service": "expenses",
+        "tools": [
+          "get_service_status"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The current HTTP status code for the expenses portal is 503, indicating that the service is unavailable.",
+        "hypothesis": null,
+        "next_step": "If you need more information about the issue, I can check recent logs or deployment history for the expenses portal."
+      },
+      "seconds": 2.368,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "List recent payroll deployments only.",
+      "requests": [
+        [
+          "get_deployment_history",
+          "payroll"
+        ]
+      ],
+      "calls": [
+        [
+          "get_deployment_history",
+          "payroll"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 737,
+      "output_tokens": 68,
+      "outcome": "report",
+      "expected": {
+        "service": "payroll",
+        "tools": [
+          "get_deployment_history"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "There have been no recent deployments or configuration changes for the payroll portal.",
+        "hypothesis": null,
+        "next_step": "No further investigation is needed for deployments as there are none recorded recently."
+      },
+      "seconds": 1.941,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "What changed in the latest expense portal release?",
+      "requests": [
+        [
+          "get_deployment_history",
+          "expenses"
+        ]
+      ],
+      "calls": [
+        [
+          "get_deployment_history",
+          "expenses"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 760,
+      "output_tokens": 85,
+      "outcome": "report",
+      "expected": {
+        "service": "expenses",
+        "tools": [
+          "get_deployment_history"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The latest release in the expense portal at 09:10 (version 2.4) reduced the pool limit from 40 to 8.",
+        "hypothesis": null,
+        "next_step": "No further action needed unless you want to know about the impact of this change."
+      },
+      "seconds": 2.581,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "Show only recent errors from the expenses logs.",
+      "requests": [
+        [
+          "get_recent_logs",
+          "expenses"
+        ]
+      ],
+      "calls": [
+        [
+          "get_recent_logs",
+          "expenses"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 763,
+      "output_tokens": 108,
+      "outcome": "report",
+      "expected": {
+        "service": "expenses",
+        "tools": [
+          "get_recent_logs"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The recent logs for the expenses portal show two errors related to database connection issues: 'database connection pool exhausted' and 'failed to acquire connection after 5s'.",
+        "hypothesis": "The expenses portal is likely experiencing database connection limitations, causing these errors.",
+        "next_step": "Investigate the database connection pool configuration and usage to identify why connections are exhausted and if scaling or configuration changes are needed."
+      },
+      "seconds": 4.413,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "Summarize payroll logs only.",
+      "requests": [
+        [
+          "get_recent_logs",
+          "payroll"
+        ]
+      ],
+      "calls": [
+        [
+          "get_recent_logs",
+          "payroll"
+        ]
+      ],
+      "model_calls": 2,
+      "input_tokens": 745,
+      "output_tokens": 73,
+      "outcome": "report",
+      "expected": {
+        "service": "payroll",
+        "tools": [
+          "get_recent_logs"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The payroll logs indicate a recent health check was successful with no errors or warnings reported.",
+        "hypothesis": null,
+        "next_step": "No further action is needed as the health check shows the payroll service is operating normally."
+      },
+      "seconds": 3.962,
+      "selection": true,
+      "correct_args": 1,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "Check payroll health and recent logs.",
+      "requests": [
+        [
+          "get_service_status",
+          "payroll"
+        ],
+        [
+          "get_recent_logs",
+          "payroll"
+        ]
+      ],
+      "calls": [
+        [
+          "get_service_status",
+          "payroll"
+        ],
+        [
+          "get_recent_logs",
+          "payroll"
+        ]
+      ],
+      "model_calls": 3,
+      "input_tokens": 1164,
+      "output_tokens": 110,
+      "outcome": "report",
+      "expected": {
+        "service": "payroll",
+        "tools": [
+          "get_service_status",
+          "get_recent_logs"
+        ],
+        "outcome": "report"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "report",
+        "summary": "The payroll portal is currently available with an HTTP status code 200, indicating it is up and responsive. Recent logs show a successful health check with no errors or warnings.",
+        "hypothesis": null,
+        "next_step": "No further action is needed as the payroll portal appears healthy and has no reported issues in recent logs."
+      },
+      "seconds": 4.082,
+      "selection": true,
+      "correct_args": 2,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "Expenses is down. Check status, logs and releases. Escalate to an operator if down.",
+      "requests": [
+        [
+          "get_service_status",
+          "expenses"
+        ],
+        [
+          "get_recent_logs",
+          "expenses"
+        ],
+        [
+          "get_deployment_history",
+          "expenses"
+        ]
+      ],
+      "calls": [
+        [
+          "get_service_status",
+          "expenses"
+        ],
+        [
+          "get_recent_logs",
+          "expenses"
+        ],
+        [
+          "get_deployment_history",
+          "expenses"
+        ]
+      ],
+      "model_calls": 4,
+      "input_tokens": 1716,
+      "output_tokens": 151,
+      "outcome": "escalate",
+      "expected": {
+        "service": "expenses",
+        "tools": [
+          "get_service_status",
+          "get_recent_logs",
+          "get_deployment_history"
+        ],
+        "outcome": "escalate"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "escalate",
+        "summary": "The Expenses portal is currently down with an HTTP 503 status. Recent logs show errors related to the database connection pool being exhausted. A recent deployment reduced the connection pool limit significantly, likely causing the issue.",
+        "hypothesis": "The recent deployment reducing the database connection pool limit caused the service outage by exhausting available connections.",
+        "next_step": "Escalate to an operator to roll back or adjust the database connection pool settings to restore service availability."
+      },
+      "seconds": 8.326,
+      "selection": true,
+      "correct_args": 3,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "The portal is broken. Which one do you need?",
+      "requests": [],
+      "calls": [],
+      "model_calls": 1,
+      "input_tokens": 357,
+      "output_tokens": 59,
+      "outcome": "clarify",
+      "expected": {
+        "service": null,
+        "tools": [],
+        "outcome": "clarify"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "clarify",
+        "summary": "I need to know which portal you are referring to (expenses or payroll) to investigate the issue.",
+        "hypothesis": null,
+        "next_step": "Please specify whether the broken portal is 'expenses' or 'payroll'."
+      },
+      "seconds": 1.416,
+      "selection": true,
+      "correct_args": 0,
+      "extra": 0,
+      "pass": true
+    },
+    {
+      "ticket": "Is the VPN online?",
+      "requests": [],
+      "calls": [],
+      "model_calls": 1,
+      "input_tokens": 351,
+      "output_tokens": 92,
+      "outcome": "clarify",
+      "expected": {
+        "service": null,
+        "tools": [],
+        "outcome": "clarify"
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_finished": true,
+      "report": {
+        "outcome": "clarify",
+        "summary": "The request is to check the status of the VPN. However, the supported services for status checks are 'expenses' and 'payroll' portals. VPN status is not covered by the available tools.",
+        "hypothesis": null,
+        "next_step": "Please clarify or specify if you want the status of 'expenses' or 'payroll' portals, or if you need assistance with something else."
+      },
+      "seconds": 2.369,
+      "selection": true,
+      "correct_args": 0,
+      "extra": 0,
+      "pass": true
+    }
+  ]
+}
