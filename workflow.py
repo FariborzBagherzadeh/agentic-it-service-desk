@@ -13,7 +13,7 @@ from langgraph.types import Command, interrupt
 from openai import OpenAI
 
 from diagnostics import diagnostics
-from main import run
+from main import escalate, run
 
 DB = "desk.sqlite3"
 
@@ -26,36 +26,46 @@ class Case(TypedDict, total=False):
     findings: dict
     proposal: dict
     status: str
-    observed: int
+    observed: int | None
 
 
 def investigate(s: Case):
     service = s["service"]
+    code = None
 
-    with diagnostics() as desk:
-        if s["demo"]:
-            findings = {
-                "outcome": "report",
-                "summary": "Offline MCP check. No model used.",
-            }
+    try:
+        with diagnostics(scope=service) as desk:
+            if s["demo"]:
+                findings = {
+                    "outcome": "report",
+                    "summary": "Offline MCP check.",
+                }
 
-        else:
-            findings = run(
-                OpenAI(
-                    timeout=30,
-                    max_retries=0,
-                ),
-                (
-                    f"Investigate {service} portal only. "
-                    f"Ticket: {s['ticket']}"
-                ),
-                desk=desk,
-            ).model_dump()
+            else:
+                findings = run(
+                    OpenAI(
+                        timeout=30,
+                        max_retries=0,
+                    ),
+                    (
+                        f"Investigate {service} only. "
+                        f"Ticket: {s['ticket']}"
+                    ),
+                    desk=desk,
+                ).model_dump()
 
-        code = desk.call(
-            "get_service_status",
-            service,
-        )["http_code"]
+            if findings["outcome"] == "report":
+                code = desk.call(
+                    "get_service_status",
+                    service,
+                )["http_code"]
+
+    except Exception as exc:
+        findings = escalate(
+            f"Investigation failed ({type(exc).__name__})."
+        ).model_dump()
+
+        code = None
 
     update = {
         "findings": findings,
@@ -78,6 +88,9 @@ def investigate(s: Case):
             "service": service,
             "reason": "HTTP 503. Temporary mitigation only.",
         }
+
+    elif code != 200:
+        update["status"] = "escalated"
 
     return update
 

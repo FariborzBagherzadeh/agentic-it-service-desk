@@ -1,8 +1,10 @@
 import sys
+import time
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from typing import Literal
 
+from anyio import fail_after
 from anyio.from_thread import start_blocking_portal
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -21,6 +23,11 @@ FIELDS = {
 }
 
 
+async def timed(seconds, fn, *args):
+    with fail_after(seconds):
+        return await fn(*args)
+
+
 @asynccontextmanager
 async def connect():
     params = StdioServerParameters(
@@ -36,17 +43,24 @@ async def connect():
 
     async with stdio_client(params) as streams:
         async with ClientSession(*streams) as session:
-            await session.initialize()
+            await timed(10, session.initialize)
             yield session
 
 
 class Diagnostics:
-    def __init__(self, portal, session):
+    def __init__(self, portal, session, scope=None):
         self.portal = portal
         self.session = session
+        self.scope = scope
         self.tools = []
 
-        for tool in portal.call(session.list_tools).tools:
+        discovered = portal.call(
+            timed,
+            5,
+            session.list_tools,
+        )
+
+        for tool in discovered.tools:
             if tool.name not in FIELDS:
                 continue
 
@@ -56,13 +70,13 @@ class Diagnostics:
                 set(schema["properties"]) != {"service"}
                 or schema.get("required") != ["service"]
                 or set(
-                    schema["properties"]["service"].get("enum", [])
+                    schema["properties"]["service"].get(
+                        "enum", []
+                    )
                 )
                 != {"expenses", "payroll"}
             ):
-                raise ValueError(
-                    f"Incompatible schema for {tool.name}"
-                )
+                raise ValueError("Incompatible tool schema")
 
             self.tools.append(
                 {
@@ -83,11 +97,33 @@ class Diagnostics:
 
         args = Args(service=service)
 
-        result = self.portal.call(
-            self.session.call_tool,
-            name,
-            args.model_dump(),
-        )
+        if self.scope is not None and service != self.scope:
+            raise PermissionError(
+                "Service outside ticket scope"
+            )
+
+        for attempt in range(2):
+            try:
+                result = self.portal.call(
+                    timed,
+                    5,
+                    self.session.call_tool,
+                    name,
+                    args.model_dump(),
+                )
+
+                break
+
+            except TimeoutError:
+                if attempt:
+                    raise
+
+                print(
+                    f"Timeout on {name}. Retrying once.",
+                    file=sys.stderr,
+                )
+
+                time.sleep(0.25)
 
         data = result.structuredContent
         field = FIELDS[name]
@@ -110,10 +146,14 @@ class Diagnostics:
 
 
 @contextmanager
-def diagnostics():
+def diagnostics(scope=None):
     with start_blocking_portal() as portal:
         with portal.wrap_async_context_manager(connect()) as session:
-            yield Diagnostics(portal, session)
+            yield Diagnostics(
+                portal,
+                session,
+                scope,
+            )
 
 
 if __name__ == "__main__":
